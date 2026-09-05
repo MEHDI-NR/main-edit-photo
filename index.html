@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="استودیو ویرایش عکس حرفه‌ای — همه امکانات پینت، فلش و کادر آموزشی، شکلک، حذف پس‌زمینه امضا، فشرده‌سازی هوشمند حجم به عدد دلخواه">
+<meta name="app-version" content="31.0">
+<title>🎨 استودیو ویرایش عکس</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+<link rel="stylesheet" href="css/style.css?v=31">
+</head>
+<body>
+<noscript><div style="padding:24px;text-align:center;font-family:Tahoma">برای اجرای این برنامه، جاوااسکریپت باید فعال باشد.</div></noscript>
+
+<!-- ═══════════════ نوار بالا ═══════════════ -->
+<header class="topbar">
+  <div class="brand"><div class="logo" title="استودیو ویرایش عکس">🎨</div></div>
+
+  <button class="btn" id="btnNew" title="بوم جدید">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/><path d="M12 18v-6M9 15h6"/></svg>
+    <span class="lbl" data-i18n="جدید">جدید</span>
+  </button>
+
+  <button class="btn" id="btnOpen" title="بازکردن عکس (یا کشیدن و رها کردن)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    <span class="lbl" data-i18n="بازکردن">بازکردن</span>
+  </button>
+
+  <button class="btn" id="btnBG" title="حذف پس‌زمینه (امضا، لوگو، آیکون)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8.6 8.6"/><path d="M9 3.6L3.6 9"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="18" r="3"/><path d="M8.8 16.2L20 5"/></svg>
+    <span class="lbl" data-i18n="حذف پس‌زمینه">حذف پس‌زمینه</span>
+  </button>
+
+  <button class="btn" id="btnEffects" title="افکت‌های حرفه‌ای قابل تنظیم + بهبود هوشمند">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M21.5 18h-5"/></svg>
+    <span class="lbl" data-i18n="افکت‌ها">افکت‌ها</span>
+  </button>
+
+  <button class="btn" id="btnThumb" title="ساخت تامبنیل برای ویدیوها">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6L3 11l-.8-2.9c-.3-1.1.3-2.2 1.4-2.5l13.5-3.6c1.1-.3 2.2.3 2.5 1.4z"/><path d="M6.2 5.3l3.1 3.9M12.4 4.2l3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M11 14l4 2.5-4 2.5z"/></svg>
+    <span class="lbl" data-i18n="تامبنیل">تامبنیل</span>
+  </button>
+
+  <button class="icon-btn" id="btnProjSave" title="ذخیرهٔ پروژه (فایل قابل انتقال)" aria-label="ذخیره پروژه">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+  </button>
+  <button class="icon-btn" id="btnProjOpen" title="بازکردن پروژهٔ ذخیره‌شده" aria-label="بازکردن پروژه">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+  </button>
+
+  <button class="btn" id="btnResize" title="تغییر اندازهٔ تصویر (پیکسل/سانتی‌متر/اینچ)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+    <span class="lbl" data-i18n="اندازه">اندازه</span>
+  </button>
+
+  <button class="btn" id="btnFull" title="تمام‌صفحه / باز کردن در تب جدید">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    <span class="lbl" data-i18n="تمام‌صفحه">تمام‌صفحه</span>
+  </button>
+
+  <button class="icon-btn" id="btnTheme" title="حالت روز/شب" aria-label="Day/Night mode">☀️</button>
+
+  <div class="seg lang-seg" id="langSeg" title="Language / زبان">
+    <button data-lang="fa" class="active">فارسی</button>
+    <button data-lang="en">English</button>
+  </div>
+
+  <span class="spacer"></span>
+
+  <button class="icon-btn" id="btnUndo" title="واگرد (Ctrl+Z)" aria-label="واگرد" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+  </button>
+  <button class="icon-btn" id="btnRedo" title="ازنو (Ctrl+Y)" aria-label="ازنو" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+  </button>
+
+  <button class="icon-btn" id="btnHelp" title="راهنما و میان‌برها" aria-label="راهنما">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+  </button>
+
+  <button class="btn success" id="btnApply" title="اعمال نشانه‌گذاری‌ها روی تصویر" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    <span class="lbl" data-i18n="اعمال">اعمال</span>
+  </button>
+
+  <button class="btn primary" id="btnSave" title="ذخیره و دانلود (Ctrl+S)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+    <span class="lbl" data-i18n="ذخیره و دانلود">ذخیره و دانلود</span>
+  </button>
+
+  <button class="btn" id="btnReset" title="بازگشت همهٔ تنظیمات به حالت اولیه">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+    <span class="lbl" data-i18n="بازنشانی">بازنشانی</span>
+  </button></header>
+
+<div id="noticeBar">
+  <span data-i18n="برای تغییر کیفیت و حجم عکس یا آیکون، روی «ذخیره و دانلود» کلیک کنید">💡 برای تغییر کیفیت و حجم عکس یا آیکون، روی «ذخیره و دانلود» کلیک کنید</span>
+  <button id="noticeX" title="بستن">✕</button>
+</div>
+
+<!-- ═══════════════ بدنه اصلی ═══════════════ -->
+<div class="main">
+  <aside class="toolbar" id="toolbar" aria-label="ابزارها"></aside>
+
+  <section class="stage">
+    <div class="options-bar" id="optionsBar"></div>
+    <div class="canvas-scroll" id="canvasScroll">
+      <div class="canvas-holder" id="canvasHolder">
+        <canvas id="baseCanvas" width="1200" height="800"></canvas>
+        <canvas id="workCanvas" width="1200" height="800"></canvas>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ نوار وضعیت ═══════════════ -->
+<footer class="statusbar">
+  <span id="stVer" title="نسخهٔ برنامه"></span>
+  <span id="stDim">—</span>
+  <span id="stPos"></span>
+  <span id="stSize"></span>
+  <span class="spacer"></span>
+  <span id="stHint" class="hint" data-i18n="Space + درگ = جابجایی آزاد">Space + درگ = جابجایی آزاد</span>
+  <span id="stObjects"></span>
+  <div class="zoom-ctl">
+    <button class="icon-btn" id="zoomOut" title="کوچک‌نمایی (−)">−</button>
+    <button class="icon-btn" id="zoomFit" title="اندازهٔ صفحه (0)">⤢</button>
+    <button class="icon-btn" id="zoom100" title="اندازهٔ واقعی">۱:۱</button>
+    <button class="icon-btn" id="zoomIn" title="بزرگ‌نمایی (+)">+</button>
+    <span id="stZoom">۱۰۰٪</span>
+  </div>
+</footer>
+
+<!-- ═══════════════ مودال تغییر اندازه ═══════════════ -->
+<div class="modal" id="resizeModal">
+  <div class="sheet"><button class="modal-x" data-close aria-label="بستن">✕</button>
+    <h3>📐 <span data-i18n="تغییر اندازهٔ تصویر">تغییر اندازهٔ تصویر</span></h3>
+    <p class="sub">اندازهٔ جدید را وارد کنید؛ کل تصویر با بهترین کیفیت به همان اندازه مقیاس می‌شود.</p>
+    <div class="row"><span class="badge" id="rsCurrent"></span></div>
+    <div class="row">
+      <span class="opt-label" data-i18n="واحد:">واحد:</span>
+      <div class="seg" id="rsUnit">
+        <button data-u="px" class="active" data-i18n="پیکسل">پیکسل</button>
+        <button data-u="cm" data-i18n="سانتی‌متر">سانتی‌متر</button>
+        <button data-u="in" data-i18n="اینچ">اینچ</button>
+      </div>
+      <span id="rsDpiWrap" hidden>
+        <span class="opt-label">DPI:</span>
+        <select id="rsDpi">
+          <option value="72">۷۲</option>
+          <option value="96" selected>۹۶</option>
+          <option value="150">۱۵۰</option>
+          <option value="300">۳۰۰ (چاپ)</option>
+        </select>
+      </span>
+    </div>
+    <div class="row">
+      <span class="opt-label" data-i18n="عرض:">عرض:</span>
+      <input type="number" id="rsW" style="width:110px" min="8" max="6000" step="any">
+      <span class="opt-label" data-i18n="ارتفاع:">ارتفاع:</span>
+      <input type="number" id="rsH" style="width:110px" min="8" max="6000" step="any">
+      <b id="rsUL" class="muted">پیکسل</b>
+    </div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="rsLock" checked> 🔒 حفظ نسبت عرض و ارتفاع</label>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="rsGo"><span data-i18n="اعمال اندازهٔ جدید">اعمال اندازهٔ جدید</span></button>
+      <button class="btn" data-close><span data-i18n="انصراف">انصراف</span></button>
+    </div>
+    <p class="hint">در واحد سانتی‌متر/اینچ، تبدیل بر اساس DPI انتخابی انجام می‌شود (مثلاً ۳۰۰dpi برای چاپ).</p>
+  </div>
+</div>
+
+<!-- ═══════════════ مودال ذخیره و دانلود ═══════════════ -->
+<div class="modal" id="exportModal">
+  <div class="sheet wide"><button class="modal-x" data-close aria-label="بستن">✕</button>
+    <h3>⬇️ <span data-i18n="ذخیره و دانلود">ذخیره و دانلود</span></h3>
+    <p class="sub" data-i18n="فشرده‌سازی هوشمند — بدون افت محسوس کیفیت، با تشخیص خودکار تصاویر آیکونی">فشرده‌سازی هوشمند — بدون افت محسوس کیفیت، با تشخیص خودکار تصاویر آیکونی</p>
+    <div class="row" id="exSummary"></div>
+    <div class="row">
+      <span class="opt-label" data-i18n="فرمت:">فرمت:</span>
+      <div class="seg" id="exFormat"></div>
+      <span id="exIconBadge"></span>
+    </div>
+    <div class="row"><span id="exFormatHint" class="hint"></span></div>
+    <div class="row">
+      <span class="opt-label" data-i18n="ارتقای کیفیت خروجی:">ارتقای کیفیت خروجی:</span>
+      <div class="seg" id="exEnhance">
+        <button data-en="none" class="active" data-i18n="اصلی">اصلی</button>
+        <button data-en="sharpen" data-i18n="بهبود بافت و وضوح">بهبود بافت و وضوح</button>
+        <button data-en="upscale" data-i18n="ارتقای ۲ برابری (۲x)">ارتقای ۲ برابری (۲x)</button>
+      </div>
+    </div>
+    <div class="row" id="exQualityRow">
+      <span class="opt-label" data-i18n="کیفیت:">کیفیت:</span>
+      <input type="range" id="exQ" min="30" max="100" value="90">
+      <b id="exQv">۹۰٪</b>
+      <span class="muted" id="exQSize"></span>
+    </div>
+    <div id="exChipsWrap">
+      <div class="opt-label" style="margin:10px 0 6px">📦 سه حجم پیشنهادی (بدون افت محسوس کیفیت):</div>
+      <div class="chips" id="exChips"></div>
+    </div>
+    <div class="row" id="exTargetRow">
+      <span class="opt-label" data-i18n="حجم دلخواه شما:">حجم دلخواه شما:</span>
+      <input type="number" id="exTargetKB" min="5" step="1" style="width:110px" placeholder="KB">
+      <span class="opt-label" data-i18n="کیلوبایت">کیلوبایت</span>
+      <button class="btn" id="exTargetBtn">🎯 رساندن به این حجم</button>
+    </div>
+    <div class="row"><span id="exTargetInfo" class="hint"></span></div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="exAllowScale"> اجازهٔ کاهش ابعاد تصویر در صورت لزوم (فقط وقتی غیراز این نتوان به حجم رسید)</label>
+    </div>
+    <div class="row">
+      <span class="opt-label" data-i18n="نام فایل:">نام فایل:</span>
+      <input type="text" id="exName" value="edited-image" style="width:190px;direction:ltr">
+      <b id="exExt" class="muted"></b>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="exDownload">⬇️ <span data-i18n="دانلود نهایی">دانلود نهایی</span></button>
+      <button class="btn" data-close><span data-i18n="انصراف">انصراف</span></button>
+      <span id="exFinal" class="hint"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ مودال افکت‌ها ═══════════════ -->
+<div class="modal" id="fxModal">
+  <div class="sheet wide"><button class="modal-x" data-close aria-label="بستن">✕</button>
+    <h3>✨ <span data-i18n="افکت‌های حرفه‌ای">افکت‌های حرفه‌ای</span></h3>
+    <p class="sub" data-i18n="افکت‌ها را اضافه کنید، پارامترها را تنظیم کنید و پیش‌نمایش زنده ببینید؛ در پایان «اعمال روی عکس» را بزنید (با Ctrl+Z برمی‌گردد).">افکت‌ها را اضافه کنید، پارامترها را تنظیم کنید و پیش‌نمایش زنده ببینید؛ در پایان «اعمال روی عکس» را بزنید (با Ctrl+Z برمی‌گردد).</p>
+    <div class="row"><button class="btn success" id="fxSmart">✨ <span data-i18n="بهبود خودکار هوشمند (تحلیل تصویر)">بهبود خودکار هوشمند (تحلیل تصویر)</span></button></div>
+    <div class="opt-label" style="margin-top:8px" data-i18n="افزودن افکت:">افزودن افکت:</div>
+    <div id="fxAdd" style="margin:6px 0 10px"></div>
+    <div id="fxPreviewWrap" class="row" style="justify-content:center"><canvas id="fxPreview"></canvas></div>
+    <div class="opt-label" data-i18n="پشتهٔ افکت‌ها (هر لحظه قابل ویرایش و حذف):">پشتهٔ افکت‌ها (هر لحظه قابل ویرایش و حذف):</div>
+    <div id="fxStack"></div>
+    <div class="actions">
+      <button class="btn primary" id="fxApply"><span data-i18n="اعمال روی عکس">اعمال روی عکس</span></button>
+      <button class="btn" id="fxReset"><span data-i18n="پاک‌کردن پشته">پاک‌کردن پشته</span></button>
+      <button class="btn" data-close><span data-i18n="بستن">بستن</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ مودال تامبنیل‌ساز ═══════════════ -->
+<div class="modal" id="thumbModal">
+  <div class="sheet wide"><button class="modal-x" data-close aria-label="بستن">✕</button>
+    <h3>🎬 <span data-i18n="تامبنیل‌ساز ویدیو">تامبنیل‌ساز ویدیو</span></h3>
+    <p class="sub">تیتر و بج بنویسید؛ خروجی به‌صورت لایه‌های قابل ویرایش (متن/کادر/شکلک) در همان اپ ساخته می‌شود.</p>
+    <div class="row">
+      <span class="opt-label" data-i18n="اندازه:">اندازه:</span>
+      <div class="seg" id="thPresets">
+        <button data-p="yt" class="active">یوتیوب ۱۲۸۰×۷۲۰</button>
+        <button data-p="sq">مربع ۱۰۸۰</button>
+        <button data-p="st">استوری</button>
+        <button data-p="cr">سفارشی</button>
+      </div>
+      <span id="thCustom" hidden>
+        <input type="number" id="thW" value="1280" min="64" max="4000" style="width:84px"> ×
+        <input type="number" id="thH" value="720" min="64" max="4000" style="width:84px">
+      </span>
+    </div>
+    <div class="row">
+      <span class="opt-label" data-i18n="پس‌زمینه:">پس‌زمینه:</span>
+      <div class="seg" id="thBg">
+        <button data-bg="cover" class="active">عکس (پرکردن)</button>
+        <button data-bg="blur">عکس + قاب محو</button>
+        <button data-bg="grad">گرادیان</button>
+        <button data-bg="color">رنگ ساده</button>
+      </div>
+      <select id="thGrad">
+        <option value="#fa709a,#fee140">نئون صورتی</option>
+        <option value="#30cfd0,#330867">اقیانوس</option>
+        <option value="#f83600,#f9d423">آتشین</option>
+        <option value="#7ee8fa,#80ff72">نئون جنگل</option>
+        <option value="#c471f5,#fa71cd">نئون بنفش</option>
+        <option value="#f6d365,#fda085">غروب طلایی</option>
+      </select>
+      <input type="color" id="thColor" value="#16213e">
+    </div>
+    <div class="row">
+      <span class="opt-label" data-i18n="تیتر:">تیتر:</span>
+      <input type="text" id="thTitle" placeholder="مثلاً: ۵ ترفند طلایی ویرایش عکس" style="flex:1;min-width:180px">
+      <input type="color" id="thTitleColor" value="#ffffff">
+      <label class="chk"><input type="checkbox" id="thAuto" checked> ✨ رنگ هوشمند</label>
+    </div>
+    <div class="row">
+      <span class="opt-label" data-i18n="اندازهٔ تیتر:">اندازهٔ تیتر:</span>
+      <input type="range" id="thSize" min="8" max="22" value="13">
+      <span class="opt-label" data-i18n="جای تیتر:">جای تیتر:</span>
+      <select id="thPos"><option value="top" data-i18n="بالا">بالا</option><option value="mid" data-i18n="وسط">وسط</option><option value="bottom" data-i18n="پایین">پایین</option></select>
+    </div>
+    <div class="row">
+      <span class="opt-label" data-i18n="بج:">بج:</span>
+      <input type="text" id="thBadgeText" placeholder="مثلاً: جدید" style="width:130px">
+      <input type="color" id="thBadgeColor" value="#e63946">
+      <span class="opt-label" data-i18n="شکلک گوشه:">شکلک گوشه:</span>
+      <input type="text" id="thEmoji" placeholder="🔥" style="width:56px;text-align:center">
+    </div>
+    <div class="row" style="justify-content:center"><canvas id="thPreview"></canvas></div>
+    <div class="actions">
+      <button class="btn primary" id="thGo">🎬 <span data-i18n="ساخت تامبنیل">ساخت تامبنیل</span></button>
+      <button class="btn" data-close><span data-i18n="انصراف">انصراف</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ مودال انتخاب ناحیهٔ نمایش عکس ═══════════════ -->
+<div class="modal" id="imgCropModal">
+  <div class="sheet">
+    <button class="modal-x" data-close aria-label="بستن">✕</button>
+    <h3>✂ <span data-i18n="انتخاب ناحیهٔ نمایش عکس">انتخاب ناحیهٔ نمایش عکس</span></h3>
+    <p class="sub" data-i18n="sub-imgcrop">با کشیدن روی عکس، محدودهٔ دلخواه را انتخاب کنید (قابل جابه‌جایی) — مثل ادیتور عکس ویندوز ۱۱.</p>
+    <div class="row" style="justify-content:center"><canvas id="icCanvas"></canvas></div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="icLock" checked> 🔒 <span data-i18n="حفظ تناسب کادر">حفظ تناسب کادر</span></label>
+      <span class="opt-label" data-i18n="hint-ichandles">کشیدن روی عکس = انتخاب تازه (قبلی می‌پرد) • جابه‌جایی از داخل کادر • تنظیم از ۸ دستگیره (گوشه‌ها با قفل تناسب)</span>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="icApply">✓ <span data-i18n="اعمال ناحیهٔ انتخابی">اعمال ناحیهٔ انتخابی</span></button>
+      <button class="btn" id="icFull"><span data-i18n="استفاده از کل عکس">استفاده از کل عکس</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ مودال حفظ لایه‌ها (عکس اصلی جدید) ═══════════════ -->
+<div class="modal" id="keepLayersModal">
+  <div class="sheet">
+    <button class="modal-x" data-close aria-label="بستن">✕</button>
+    <h3>🖼 <span data-i18n="عکس‌های اضافه‌شده چه شوند؟">عکس‌های اضافه‌شده چه شوند؟</span></h3>
+    <p class="sub" data-i18n="sub-keep">چند عکس به‌صورت لایه اضافه کرده‌اید؛ با عکس اصلی جدید می‌توانید آن‌ها را روی آن حفظ کنید یا تازه شروع کنید.</p>
+    <div class="actions">
+      <button class="btn success" id="keepYes">✓ <span data-i18n="حفظ عکس‌ها (روی عکس جدید)">حفظ عکس‌ها (روی عکس جدید)</span></button>
+      <button class="btn danger" id="keepNo"><span data-i18n="حذف و شروع تازه">حذف و شروع تازه</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ مودال حذف پس‌زمینه ═══════════════ -->
+<div class="modal" id="bgModal">
+  <div class="sheet wide"><button class="modal-x" data-close aria-label="بستن">✕</button>
+    <h3>🪄 <span data-i18n="حذف پس‌زمینه">حذف پس‌زمینه</span></h3>
+    <p class="sub">برای امضای اسکن‌شده، لوگو و آیکون — خروجی با پس‌زمینهٔ شفاف (PNG)</p>
+    <div class="seg" id="bgTabs">
+      <button data-tab="sign" class="active">✍️ <span data-i18n="امضا / سند">امضا / سند</span></button>
+      <button data-tab="color">🎨 <span data-i18n="انتخاب رنگ">انتخاب رنگ</span></button>
+      <button data-tab="edge">🧹 <span data-i18n="حذف از لبه‌ها">حذف از لبه‌ها</span></button>
+    </div>
+    <div class="bg-preview-wrap">
+      <div><div class="opt-label" data-i18n="قبل">قبل</div><canvas id="bgBefore"></canvas></div>
+      <div><div class="opt-label" data-i18n="بعد (شفاف)">بعد (شفاف)</div><canvas id="bgAfter"></canvas></div>
+    </div>
+    <div class="bg-controls" id="bgControlsSign">
+      <div class="row"><span class="opt-label" data-i18n="آستانهٔ تشخیص متن:">آستانهٔ تشخیص متن:</span><input type="range" id="bgThreshold" min="20" max="240" value="180"><b id="bgThresholdV"></b></div>
+      <div class="row"><span class="opt-label" data-i18n="نرمی لبه:">نرمی لبه:</span><input type="range" id="bgSoft" min="1" max="60" value="14"><b id="bgSoftV"></b></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="bgMono"> تبدیل به مشکی خالص (امضای تمیز و حرفه‌ای)</label></div>
+    </div>
+    <div class="bg-controls" id="bgControlsColor" hidden>
+      <p class="sub">روی تصویر «قبل» کلیک کنید تا آن رنگ از همه‌جای عکس حذف شود.</p>
+      <div class="row"><span class="opt-label" data-i18ن="حساسیت حذف:" data-i18n="حساسیت حذف:">حساسیت حذف:</span><input type="range" id="bgTol" min="5" max="150" value="35"><b id="bgTolV"></b><span id="bgPickColor" class="swatch big" style="pointer-events:none"></span></div>
+    </div>
+    <div class="bg-controls" id="bgControlsEdge" hidden>
+      <div class="row"><span class="opt-label" data-i18n="تحمل رنگ:">تحمل رنگ:</span><input type="range" id="bgTol2" min="5" max="120" value="30"><b id="bgTol2V"></b></div>
+      <p class="sub">پس‌زمینهٔ اتصال‌یافته به لبه‌ها حذف می‌شود و اجسام داخل تصویر محفوظ می‌مانند.</p>
+    </div>
+    <div class="actions">
+      <button class="btn success" id="bgApply">✓ <span data-i18n="اعمال حذف پس‌زمینه">اعمال حذف پس‌زمینه</span></button>
+      <button class="btn" data-close><span data-i18n="انصراف">انصراف</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ مودال شکلک‌ها ═══════════════ -->
+<div class="modal" id="stickerModal">
+  <div class="sheet"><button class="modal-x" data-close aria-label="بستن">✕</button>
+    <h3>😀 شکلک‌ها</h3>
+    <p class="sub">یک شکلک را انتخاب کنید، سپس روی هر نقطه از تصویر بزنید تا همان‌جا قرار بگیرد.</p>
+    <div class="seg" id="emojiCats"></div>
+    <div class="emoji-grid" id="emojiGrid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ مودال بازنشانی ═══════════════ -->
+<div class="modal" id="resetModal">
+  <div class="sheet"><button class="modal-x" data-close aria-label="بستن">✕</button>
+    <h3>↺ <span data-i18n="بازنشانی به حالت اولیه">بازنشانی به حالت اولیه</span></h3>
+    <p class="sub" data-i18n="همهٔ تنظیمات، اندازهٔ نمایش (۸۰٪)، تم و تصویر به حالت اول برمی‌گردد و در مرورگر شما ذخیره می‌شود. زبان انتخابی حفظ می‌شود.">همهٔ تنظیمات، اندازهٔ نمایش (۸۰٪)، تم و تصویر به حالت اول برمی‌گردد و در مرورگر شما ذخیره می‌شود. زبان انتخابی حفظ می‌شود.</p>
+    <div class="actions">
+      <button class="btn danger" id="resetGo">↺ <span data-i18n="بله، بازنشانی کن">بله، بازنشانی کن</span></button>
+      <button class="btn" data-close><span data-i18n="انصراف">انصراف</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ آزمایشگاه رنگ ═══════════════ -->
+<div class="modal" id="colorLabModal">
+  <div class="sheet">
+    <button class="modal-x" data-close aria-label="بستن">✕</button>
+    <h3>🧪 <span data-i18n="آزمایشگاه رنگ">آزمایشگاه رنگ</span></h3>
+    <p class="sub" data-i18n="sub-clab">دو رنگ انتخاب کنید و نقطهٔ ترکیب را جابه‌جا کنید؛ رنگ ترکیبی، گرادیان یا حالت نئون بسازید و برای همهٔ ابزارهای رنگی اعمال کنید.</p>
+    <div class="row cl-status-row"><span class="badge" id="clStatus"></span></div>
+    <div class="row">
+      <span class="opt-label">۱:</span><input type="color" id="clA" value="#4f8cff">
+      <span class="opt-label">۲:</span><input type="color" id="clB" value="#ec4899">
+      <span class="opt-label" data-i18n="ترکیب:">ترکیب:</span>
+      <input type="range" id="clMix" min="0" max="100" value="50">
+    </div>
+    <div class="row" style="justify-content:center"><canvas id="clPreview" width="420" height="44"></canvas></div>
+    <div class="row">
+      <span class="swatch big" id="clMixed"></span>
+      <code id="clMixedTxt">#888888</code>
+    </div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="clNeon"> ✨ <span data-i18n="حالت نئون (درخشش)">حالت نئون (درخشش)</span></label>
+    </div>
+    <div class="row" style="justify-content:center"><canvas id="clNeonPreview" width="420" height="64"></canvas></div>
+    <div class="actions">
+      <button class="btn primary" id="clApplyMix">🎨 <span data-i18n="اعمال رنگ ترکیبی">اعمال رنگ ترکیبی</span></button>
+      <button class="btn success" id="clApplyGrad">🌈 <span data-i18n="گرادیان برای اشکال و متن">گرادیان برای اشکال و متن</span></button>
+      <button class="btn" id="clApplyNeon">✨ <span data-i18n="اعمال نئون">اعمال نئون</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ مودال بوم جدید ═══════════════ -->
+<div class="modal" id="newModal">
+  <div class="sheet"><button class="modal-x" data-close aria-label="بستن">✕</button>
+    <h3>📄 <span data-i18n="بوم جدید">بوم جدید</span></h3>
+    <p class="sub">تصویر فعلی جای خود را می‌دهد؛ در صورت نیاز اول خروجی بگیرید.</p>
+    <div class="row">
+      <span class="opt-label" data-i18n="عرض:">عرض:</span><input type="number" id="nw" value="1200" min="16" max="6000" style="width:100px">
+      <span class="opt-label" data-i18n="ارتفاع:">ارتفاع:</span><input type="number" id="nh" value="800" min="16" max="6000" style="width:100px">
+      <span class="opt-label" data-i18n="پیکسل">پیکسل</span>
+    </div>
+    <div class="row">
+      <span class="opt-label" data-i18n="پس‌زمینه:">پس‌زمینه:</span><input type="color" id="nc" value="#ffffff">
+      <label class="chk"><input type="checkbox" id="nt"> شفاف</label>
+    </div>
+    <div class="row">
+      <div class="seg" id="npresets">
+        <button data-w="1080" data-h="1080">مربع ۱۰۸۰</button>
+        <button data-w="1280" data-h="720">HD افقی</button>
+        <button data-w="1080" data-h="1920">استوری</button>
+        <button data-w="800" data-h="600">کلاسیک</button>
+      </div>
+    </div>
+    <div class="actions"><button class="btn primary" id="nGo"><span data-i18n="ساخت بوم">ساخت بوم</span></button><button class="btn" data-close><span data-i18n="انصراف">انصراف</span></button></div>
+  </div>
+</div>
+
+<!-- ═══════════════ مودال راهنما ═══════════════ -->
+<div class="modal" id="helpModal">
+  <div class="sheet"><button class="modal-x" data-close aria-label="بستن">✕</button>
+    <h3>📖 راهنمای سریع</h3>
+    <div class="about-credit">🎨 <span data-i18n="ساخته شده توسط مهدی نوروزی">ساخته شده توسط مهدی نوروزی</span></div>
+    <p class="sub">گردش کار حرفه‌ای: نشانه‌گذاری کن (فلش/کادر/متن/شکلک) ← دکمهٔ «اعمال» ← «ذخیره و دانلود»</p>
+    <div class="help-sec">
+      <b data-i18n="گردش کار">✍️ گردش کار</b>
+      <ul>
+        <li>ابزارهای <b>فلش</b> و <b>کادر</b> با رنگ‌های مختلف، برای آموزش و اشارهٔ حرفه‌ای روی عکس هستند.</li>
+        <li>هر چیزی که با فلش/کادر/بیضی/خط/متن/شکلک می‌سازید به‌صورت «در انتظار» می‌ماند؛ می‌توانید با ابزار <b>انتقال</b> جابجا/تغییر اندازه/حذفش کنید.</li>
+        <li>دکمهٔ <b>اعمال</b> همهٔ آن‌ها را یکجا روی تصویر ثابت می‌کند (و در تاریخچهٔ واگرد ثبت می‌شود).</li>
+        <li><b>هایلایت</b> = ماژیک نیمه‌شفاف برای پررنگ‌کردن قسمت‌هایی از عکس در دید.</li>
+        <li><b>حذف پس‌زمینه ← امضا/سند</b>: امضای اسکن‌شده را می‌دهد و فقط خود امضا را با پس‌زمینهٔ شفاف نگه می‌دارد.</li>
+        <li><b>ذخیره و دانلود</b>: سه حجم پیشنهادی بدون افت محسوس + حجم دلخواه شما به کیلوبایت + انتخاب فرمت PNG/JPG/WebP.</li>
+        <li>تصاویر آیکونی/گرافیکی خودکار شناسایی می‌شوند و خروجی بدون دانه‌دانه‌شدن (گرین) تحویل داده می‌شود.</li>
+      </ul>
+    </div>
+    <div class="help-sec">
+      <b data-i18n="میان‌برها">⌨️ میان‌برها</b>
+      <table class="keys">
+        <tr><td><kbd>Ctrl+Z</kbd></td><td>واگرد (بدون محدودیت)</td></tr>
+        <tr><td><kbd>Ctrl+Y</kbd> / <kbd>Ctrl+Shift+Z</kbd></td><td>ازنو</td></tr>
+        <tr><td><kbd>Ctrl+S</kbd></td><td>ذخیره و دانلود</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>حذف مورد انتخاب‌شده</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>بستن پنجره‌ها</td></tr>
+        <tr><td><kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></td><td>بزرگ‌نمایی / کوچک‌نمایی / اندازهٔ صفحه</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + چرخ ماوس / دو انگشت</td><td>زوم روی نقطه + جابجایی آزاد</td></tr>
+        <tr><td><kbd>Space</kbd> + کشیدن / کلیک وسط / ابزار دست</td><td>گرفتن و نگاه کردن آزاد همه‌جای بوم</td></tr>
+        <tr><td><kbd>↑ ↓ ← →</kbd></td><td>جابه‌جایی نرم مورد انتخاب‌شده (با Shift: ۱۰ پیکسل)</td></tr>
+        <tr><td><kbd>Ctrl+D</kbd></td><td>تکثیر مورد انتخاب‌شده</td></tr>
+        <tr><td>دابل‌کلیک روی متن</td><td>ویرایش متن (با ابزار انتقال)</td></tr>
+        <tr><td><kbd>V M B P K E F I L A R O T S C H</kbd></td><td>انتخاب سریع ابزارها (انتقال/انتخاب/قلم‌مو/مداد/هایلایت/…)</td></tr>
+        <tr><td><kbd>Ctrl+C / Ctrl+X / Ctrl+V / Ctrl+A</kbd></td><td>کپی / برش / چسباندن / انتخاب همه (با ابزار انتخاب)</td></tr>
+        <tr><td><kbd>[</kbd> و <kbd>]</kbd></td><td>کوچک/بزرگ‌کردن ضخامت ابزار</td></tr>
+        <tr><td><kbd>X</kbd></td><td>جابه‌جایی رنگ اصلی و رنگ دوم</td></tr>
+        <tr><td><kbd>Ctrl+E</kbd></td><td>ذخیره و دانلود</td></tr>
+      </table>
+    </div>
+    <div class="actions"><button class="btn" data-close><span data-i18n="بستن">بستن</span></button></div>
+  </div>
+</div>
+
+<nav id="quickBar" aria-label="اقدامات سریع">
+  <button id="qUndo" title="واگرد (Ctrl+Z)" disabled>↶</button>
+  <button id="qRedo" title="ازنو (Ctrl+Y)" disabled>↷</button>
+  <button id="qApply" class="success" disabled>✓ <span data-i18n="اعمال">اعمال</span></button>
+  <button id="qSave" class="primary">⬇ <span data-i18n="ذخیره">ذخیره</span></button>
+</nav>
+
+<div id="toasts"></div>
+<input type="file" id="fileInput" hidden accept="image/*">
+<input type="file" id="imgInput" hidden accept="image/*" multiple>
+<input type="file" id="projInput" hidden accept=".json,application/json">
+
+<script src="js/i18n.js?v=31"></script>
+<script src="js/utils.js?v=31"></script>
+<script src="js/bgremove.js?v=31"></script>
+<script src="js/exporter.js?v=31"></script>
+<script src="js/select.js?v=31"></script>
+<script src="js/effects.js?v=31"></script>
+<script src="js/thumb.js?v=31"></script>
+<script src="js/tools.js?v=31"></script>
+<script src="js/app.js?v=31"></script>
+</body>
+</html>
